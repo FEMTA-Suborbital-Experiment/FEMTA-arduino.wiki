@@ -6,16 +6,24 @@ In prior semesters, we have proposed and partially implemented a solution to the
 This page serves as a tutorial to help familiarize and prepare new members interested in FEMTA Avionics component of the team. This page and further subpages are all structured in the following matter:
 
 * Requirements
-* Installing Arduino IDE
-* Installing Libraries
+* Installing Arduino Libraries
 * Hands-On: I2C code
 * Resources
 
-Hopefully, the above topics will cover the majority of the expected workflow for the avionics team. Without further ado, let's get started with the onboarding.
+Hopefully, the above topics will cover the majority of the expected workflow for the avionics team. If you have any questions or concerns regarding this wiki article, you can post an issue about it on Github, through a Slack DM, or a direct email to the author (valdez24@purdue.edu).
+
+Without further ado, let's get started with the onboarding!
 
 ## Requirements
+Optional requirements are affixed with *
+### Software
+* Arduino IDE
+* An external editor with Intellisense*
 
-## Arduino IDE
+### Hardware
+* Adalogger Feather M0 or equivalent microcontroller with a SAMD21 chip (Arduino Zero)
+* At least one Arduino microcontrollers
+* Sensors with an I2C protocol*
 
 ## Arduino Libraries
 
