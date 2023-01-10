@@ -1,3 +1,7 @@
+Welcome to the FEMTA Avionics subteam! The avionics component of FEMTA is tasked with controlling and monitoring the FEMTA experiments from the point of launch to the point of touchdown. How the FEMTA hardware will determine its state under the New Shepherd's flight profile and change the states of other subcomponents within the assembly at the appropriate flight state serves as the overarching problem that will challenge avionics team. 
+
+In prior semesters, we have proposed and partially implemented a solution to the state estimation problem, though in different ways (see the Fall 2022 Technical Report for a brief history on methods the avionics team used in the past). Facing a Summer 2023 deadline, we are moving into a simpler, Arduino-based system to determine the flight state of the FEMTA hardware. This will require some familiarity (or review) of the Arduino microcontroller and some C++. The latter requirement will be up to you; the former requirement, we will present shortly.
+
 This page serves as a tutorial to help familiarize and prepare new members interested in FEMTA Avionics component of the team. This page and further subpages are all structured in the following matter:
 
 * Requirements
@@ -6,7 +10,7 @@ This page serves as a tutorial to help familiarize and prepare new members inter
 * Hands-On: I2C code
 * Resources
 
-Without further ado, let's get started with the onboarding.
+Hopefully, the above topics will cover the majority of the expected workflow for the avionics team. Without further ado, let's get started with the onboarding.
 
 ## Requirements
 
