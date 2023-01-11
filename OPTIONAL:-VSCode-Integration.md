@@ -11,6 +11,8 @@ Other than Visual Studio Code and C++ support, you will need to install the Ardu
 
 I am not aware of an automatic method to do this, but you will need to target the sketch file in settings.json to point to the file that you want to verify and compile. I think in the future, sketch files will serve as the main.cpp files, so any custom headers that we will need to develop must be located in the same folder as the sketch file.
 
+Once you have targeted your sketch, try to upload a sketch into your Arduino and see if you are able to get it working (a simple Serial print or an LED blink should suffice).
+
 ## Setup
 For reference, I used the following tutorials to help with setting up Arduino support with VSCode:
 https://medium.com/home-wireless/use-visual-studio-code-for-arduino-2d0cf4c1760b
