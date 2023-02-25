@@ -76,8 +76,6 @@ void loop() {
 
 I recommend running some of the sketches found in the examples folder as well just to ensure that you have installed the above libraries correctly.
 
-## Hands-On Example: I^2C between Two Arduinos
-
 ## Resources
 This tutorial has been written mostly with the [Adafruit resource](https://learn.adafruit.com/adafruit-feather-m0-basic-proto/using-with-arduino-ide) for the Feather M0. You can use this to assist with the installation process.
 
