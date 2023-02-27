@@ -17,5 +17,50 @@ Both PME board and FTE board:
 * In Loop: use digitalRead(inPin) to store the value of the signal sent. As noted before, a "1" marks a HIGH signal and a "0" marks a LOW signal. This can be assigned to a variable and used to trigger operation of the FTE board.
 
 ## Relevant Code
-![digital_send](https://user-images.githubusercontent.com/112410168/221369942-38345cb4-6ebb-4fed-b491-e83c2cb59f18.png)
-![digital_read](https://user-images.githubusercontent.com/112410168/221369948-cc456b28-5dc7-4442-b6ad-41d8c50cf121.png)
+### Digital Send
+```
+int sendPin = 12;
+
+void setup() {
+   // put your setup code here, to run once:
+   // Sets the desired output pin (12, in this case) as an output
+   pinMode(sendPin, OUTPUT);
+}
+
+void loop() {
+   // put your main code here, to run repeatedly:
+   // Alternates between sending a HIGH and a LOW signal every one second
+   digitalWrite(sendPin, HIGH);
+   delay(1000);
+   digitalWrite(sendPin, LOW);
+   delay(1000);
+}
+```
+### Digital Read
+```
+int inPin = 12;
+
+void setup() {
+   // put your setup code here, to run once:
+   Serial.begin(9600);
+   // Configures the internal LED on the Feather M0 to trigger an output signal
+   pinMode(inPin, INPUT);
+   // Configures the internal LED on the Feather M0 to trigger an output signal
+   pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+   // put your main code here, to run repeatedly:
+   // Reads the input signal on the input pin and assigns it to a variable
+   int sensedValue = digitalRead(inPin);
+   // Prints the input signal to be verified by a tester
+   Serial.println(sensedValue);
+   // Triggers an LED on the board to blink when a HIGH signal is received
+   if(sensedValue > 0) {
+      digitalWrite(LED_BUILTIN, HIGH);
+   }
+   else {
+      digitalWrite(LED_BUILTIN, LOW);   
+   }
+}
+```
