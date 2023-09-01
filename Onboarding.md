@@ -1,7 +1,7 @@
 ## Introduction
 Welcome to the FEMTA Avionics subteam! The avionics component of FEMTA is tasked with controlling and monitoring the FEMTA experiments from the point of launch to the point of touchdown. How the FEMTA hardware will determine its state under the New Shepherd's flight profile and change the states of other subcomponents within the assembly at the appropriate flight state serves as the overarching problem that will challenge avionics team. 
 
-In prior semesters, we have proposed and partially implemented a solution to the state estimation problem, though in different ways (see the Fall 2022 Technical Report for a brief history on methods the avionics team used in the past). Facing a Summer 2023 deadline, we are moving into a simpler, Arduino-based system to determine the flight state of the FEMTA hardware. This will require some familiarity (or review) of the Arduino microcontroller and some C++. The latter requirement will be up to you; the former requirement, we will present shortly.
+In prior semesters, we have proposed and partially implemented a solution to the state estimation problem, though in different ways (see the Fall 2022 Technical Report for a brief history on methods the avionics team used in the past). Facing a Fall 2024 deadline, we are moving into a simpler, Arduino-based system to determine the flight state of the FEMTA hardware. This will require some familiarity (or review) of the Arduino microcontroller and some C++. The latter requirement will be up to you; the former requirement, we will present shortly.
 
 This page serves as a tutorial to help familiarize and prepare new members interested in FEMTA Avionics component of the team. This page and further subpages are all structured in the following matter:
 
@@ -20,6 +20,7 @@ Optional requirements are affixed with *
 ### Software
 * Arduino IDE
 * An external editor with Intellisense*
+* Github Desktop
 
 ### Hardware
 * Adalogger Feather M0 or equivalent microcontroller with a SAMD21 chip (Arduino Zero)
@@ -75,6 +76,35 @@ void loop() {
 ```
 
 I recommend running some of the sketches found in the examples folder as well just to ensure that you have installed the above libraries correctly.
+
+## Adding Code to the Repository
+We will run through the Git source control that we use to publish our code to this repository. Before we do that, we need to install Github Desktop. Make sure to get the application that fits your operating system.
+
+We will need to clone this repository to your machine. Copy the link below.
+
+`https://github.com/FEMTA-Suborbital-Experiment/FEMTA-arduino.git`
+
+On Github Desktop, you want to go to File > Clone repository, click on the URL tab, and paste the link above.
+
+When that's done, Github Desktop will start to clone the repository over to your computer. Desktop will usually clone your files over to the Github folder in your Documents folder (typically for Windows users). If you navigate through there, you should find all the folders and files from the repository in your machine.
+
+Now let's see how we can upload code onto the repository. On Github Desktop, make sure that the current repository is set to FEMTA-arduino. Go to Branch > New branch, and name it. I would suggest the following naming convention:
+
+`your-name/any-name`
+
+where "your-name" would be your first or last name, and "any-name" would be anything you would call your branch. "test" would be a safe name to use.
+
+When you create your branch, you want to make sure that you source from the main branch. In the future, you may need to source from other branches on the repository, but for the purposes of this tutorial, source from main.
+
+After that, make any file (text file for example) and put it in the examples folder. 
+
+When you look at Github Desktop, there will be an indicator of the new file, under the Changes tab. At the bottom is a summary and a description of what change you have made. All the changes that you make in any folder in the cloned repository will be recorded there. Make more text files, and Git (the backend that Github Desktop runs on) will see it. Make a summary and describe what you did, and click Commit to 'your-name/any-name'. 
+
+All of the changes you make will be under that commit. This is the key aspect of Git's version control system. All changes are made under a commit, and you can choose to undo all those changes by reverting to a previous commit. 
+
+Now to see the text file on this repository, you want to push those commits. That should be found near the Branch drop-down button. If there are no commits to be made, you will need to fetch origin. Otherwise, you can push.
+
+Now when you navigate to your branch of this repository, you will now see the file that you have made in your local repository now in Github's cloud repository of your branch. This should get you up and running with how we usually commit and push our code into this repository.
 
 ## Resources
 This tutorial has been written mostly with the [Adafruit resource](https://learn.adafruit.com/adafruit-feather-m0-basic-proto/using-with-arduino-ide) for the Feather M0. You can use this to assist with the installation process.
