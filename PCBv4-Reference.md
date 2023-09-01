@@ -3,6 +3,10 @@ This page serves to house the information regarding what each pin on the main da
 
 # Reference
 ## Solenoid Pins
+To control the flow of water or air through the pipeline or the collection chamber (respectively), we must control the valves. The PCBv4 is wired to take two signals to a MOSFET: open and close. The open and close pins correspond to particular polarity which the MOSFET controls. The polarity of the signal to the valve is what opens and closes it.
+
+The software must provide an impulse of around 30 milliseconds of voltage for the open and close pins. The risk of having the open and close pins on at the entire time is that it may produce unnecessary heat which can burn circuitry.
+
 | Pin | Function | CAD Code |
 |----|----------|----------|
 | A1 | Close SV1 | PB08 |
