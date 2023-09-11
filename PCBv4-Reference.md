@@ -40,6 +40,7 @@ Once we reach the beginning of our zero-gravity coast phase, we must tell the da
 |     13     |
 
 ## I²C Addresses
+Each sensor occupies an I²C Address on the Arduino's I²C Address bus. The I²C addresses of the sensors used in the FEMTA Experiment are tabulated below.
 | Sensor | Address |
 |--------|---------|
 | DPT    |  0x76   |
