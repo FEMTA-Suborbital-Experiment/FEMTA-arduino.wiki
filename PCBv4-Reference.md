@@ -38,3 +38,11 @@ Once we reach the beginning of our zero-gravity coast phase, we must tell the da
 | FTE Signal GPIO |
 |:----------:|
 |     13     |
+
+## I²C Addresses
+| Sensor | Address |
+|--------|---------|
+| DPT    |  0x76   |
+| HSCM   |  0x28   |
+| PVC4   |  0x50   |
+| Flow   |  0x08   |
