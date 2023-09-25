@@ -30,7 +30,7 @@ There are 5 DPTs in the entire experiment. One in the collection chamber, and tw
 
 | DPT1 | DPT2 | DPT3 | DPT4 | DPT5 |
 |------|------|------|------|------|
-| 100  | 011  | 010  | 001  | 000  |
+| 100  | 011  | 000  | 001  | 010  |
 
 ## FTE
 Once we reach the beginning of our zero-gravity coast phase, we must tell the datalogger controlling FTE to begin its experiment (start the thruster, control the D'Arsonval, calibrate voltage to force, etc.) From the main PME datalogger, we must use the following pin.
