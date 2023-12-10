@@ -27,62 +27,12 @@ Optional requirements are affixed with *
 * At least one Arduino microcontrollers
 * Sensors with an I2C protocol*
 
-## Configuring Arduino IDE
-The main microcontroller of the FEMTA experiment is a Feather M0 Adalogger from Adafruit. This type of board is not recognized by the Arduino IDE by default, so you will need to install this board; unfortunately, the Feather M0 (and any other Adafruit board) does not seem to exist in the Arduino IDE's Boards Manager. This problem isn't too hard to solve: 
-
-1. Navigate to Preferences (under the File tab)
-2. Observe the Additional Boards Manager URLs textbox
-3. Add or append (with a comma after a URL) the following link: `https://adafruit.github.io/arduino-board-index/package_adafruit_index.json`
-4. Click the save icon which is to the right of the textbox
-5. Click OK to save the preferences
-
-Next, we will need to install the boards.
-
-1. Navigate to the Boards Manager (under Tools/Board: .../Boards Manager).
-2. Install the latest version of the following libraries
-   * Arduino SAMD Boards
-   * Arduino AVR Boards
-   * Adafruit SAMD Boards
-
-I'd restart the IDE just to be safe. Once you reload Arduino IDE, see if you are able to find the Adafruit Feather M0 board. If you can find it, you can navigate to the next steps. 
-
-## Installing Arduino Libraries
-Library installation should be similar to finding and installing the boards with the Boards Manager. For convenience, the Library Manager is found under Sketch/Include Library/Manage Library, from the Sketch tab. For brevity, I will list the libraries that are installed on my machine (I will provide a libraries.txt file to list all the required libraries for the FEMTA project)
-
-* BlueRobotics MS5837 Library
-* Adafruit Unified Sensor
-* CSV Parser
-* Adafruit LSM303DLH Mag
-* Adafruit LSM303 Accel
-* SD
-
-Some of the libraries above will also install other libraries into your system. These are usually abstractions to allow the above libraries to function.
-
-Run the following simple sketch below to ensure that you are able to upload to the Feather M0 Adalogger or to your Arduino of choice:
-```
-// the setup function runs once when you press reset or power the board
-void setup() {
-  // initialize digital pin 13 as an output.
-  pinMode(13, OUTPUT);
-}
-
-// the loop function runs over and over again forever
-void loop() {
-  digitalWrite(13, HIGH);   // turn the LED on (HIGH is the voltage level)
-  delay(1000);              // wait for a second
-  digitalWrite(13, LOW);    // turn the LED off by making the voltage LOW
-  delay(1000);              // wait for a second
-}
-```
-
-I recommend running some of the sketches found in the examples folder as well just to ensure that you have installed the above libraries correctly.
-
-## Adding Code to the Repository
+## Cloning the Repository
 We will run through the Git source control that we use to publish our code to this repository. Before we do that, we need to install Github Desktop. Make sure to get the application that fits your operating system.
 
 We will need to clone this repository to your machine. Copy the link below.
 
-`https://github.com/FEMTA-Suborbital-Experiment/FEMTA-arduino.git`
+`https://github.com/femta/FEMTASuborbitial.git`
 
 On Github Desktop, you want to go to File > Clone repository, click on the URL tab, and paste the link above.
 
@@ -106,8 +56,57 @@ Now to see the text file on this repository, you want to push those commits. Tha
 
 Now when you navigate to your branch of this repository, you will now see the file that you have made in your local repository now in Github's cloud repository of your branch. This should get you up and running with how we usually commit and push our code into this repository.
 
+
+## Configuring Arduino IDE
+The main microcontroller of the FEMTA experiment is a Feather M0 Adalogger from Adafruit. This type of board is not recognized by the Arduino IDE by default, so you will need to install this board; unfortunately, the Feather M0 (and any other Adafruit board) does not seem to exist in the Arduino IDE's Boards Manager. This problem isn't too hard to solve: 
+
+1. Navigate to Preferences (under the File tab)
+2. Observe the Additional Boards Manager URLs textbox
+3. Add or append (with a comma after a URL) the following link: `https://adafruit.github.io/arduino-board-index/package_adafruit_index.json`
+4. Click the save icon which is to the right of the textbox
+5. Click OK to save the preferences
+
+Next, we will need to install the boards.
+
+1. Navigate to the Boards Manager (under Tools/Board: .../Boards Manager).
+2. Install the latest version of the following libraries
+   * Arduino SAMD Boards
+   * Arduino AVR Boards
+   * Adafruit SAMD Boards
+
+Finally, we need to change the sketchbook folder to point to the repository. 
+
+1. Navigate to Preferences (under the File Tab)
+2. Observe the Sketchbook location textbox
+3. Click browse, and find the folder corresponding to where you cloned the respository
+4. Click OK to save the preferences.
+
+The Arduino IDE will then point to any existing libraries in the libraries folder and run sketches under the examples folder or the src folder.
+
+I'd restart the IDE just to be safe. Once you reload Arduino IDE, see if you are able to find the Adafruit Feather M0 board. If you can find it, you can navigate to the next steps. 
+
+Run the following simple sketch below to ensure that you are able to upload to the Feather M0 Adalogger or to your Arduino of choice:
+```
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin 13 as an output.
+  pinMode(13, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(13, HIGH);   // turn the LED on (HIGH is the voltage level)
+  delay(1000);              // wait for a second
+  digitalWrite(13, LOW);    // turn the LED off by making the voltage LOW
+  delay(1000);              // wait for a second
+}
+```
+
+I recommend running some of the sketches found in the examples folder as well just to ensure that you have installed the above libraries correctly.
+
+## Next Steps
+
+Not all processes are perfect. Hence, I recommend further debugging your local repository further to ensure that you are able to analyze any of the sketches in the repository. For instance, analyze the flow_test.ino sketch under the src folder to ensure that it is able to compile the required classes in the FEMTA_Systems folder (the main source for all aspects of the FEMTA systems, from data collection to valve control via GPIOs).
+
 ## Resources
 This tutorial has been written mostly with the [Adafruit resource](https://learn.adafruit.com/adafruit-feather-m0-basic-proto/using-with-arduino-ide) for the Feather M0. You can use this to assist with the installation process.
-
-The links below list to other resources that are generally helpful for developing
-* [Arduino Reference](https://www.arduino.cc/reference/en/)
